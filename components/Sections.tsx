@@ -1,7 +1,17 @@
+import Image from "next/image";
 import { Reveal } from "./Reveal";
 import { CorridorMap } from "./CorridorMap";
 import { Globe } from "./Globe";
-import { ABOUT_VERBATIM, COMPANY, GROUP, HANDLING, PRODUCTS, STANDPOINTS } from "@/lib/content";
+import { ABOUT_VERBATIM, ABOUT_PHOTOS, COMPANY, GROUP, HANDLING, PRODUCTS, STANDPOINTS, TRADE_PHOTOS } from "@/lib/content";
+
+function Photo({ src, w, h, alt, caption }: { src: string; w: number; h: number; alt: string; caption?: string }) {
+  return (
+    <figure className="overflow-hidden">
+      <Image src={src} alt={alt} width={w} height={h} className="h-full w-full object-cover" sizes="(min-width: 1024px) 33vw, 100vw" />
+      {caption ? <figcaption className="label mt-3 text-ash/60">{caption}</figcaption> : null}
+    </figure>
+  );
+}
 
 function Label({ children, tone = "dark" }: { children: React.ReactNode; tone?: "dark" | "light" }) {
   return <p className={`label ${tone === "dark" ? "text-ash" : "text-steel"}`}>{children}</p>;
@@ -23,6 +33,12 @@ export function About() {
               {ABOUT_VERBATIM}
             </p>
           </div>
+        </Reveal>
+
+        <Reveal className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16">
+          {ABOUT_PHOTOS.map((ph) => (
+            <Photo key={ph.src} {...ph} />
+          ))}
         </Reveal>
       </div>
     </section>
@@ -98,6 +114,12 @@ export function Trade() {
             </div>
           ))}
         </Reveal>
+
+        <Reveal className="mt-10 grid gap-5 sm:grid-cols-3 lg:mt-16">
+          {TRADE_PHOTOS.map((ph) => (
+            <Photo key={ph.src} {...ph} />
+          ))}
+        </Reveal>
       </div>
     </section>
   );
@@ -154,7 +176,8 @@ export function Group() {
         <div className="mt-10 grid lg:mt-14 lg:grid-cols-2">
           {GROUP.members.map((m, i) => (
             <Reveal key={m.name} delay={i * 70} className="row-rule flex flex-col py-8 lg:px-9 lg:first:pl-0">
-              <p className="label text-ash/70">{m.role}</p>
+              <Photo src={m.photo.src} w={m.photo.w} h={m.photo.h} alt={m.photo.alt} />
+              <p className="label mt-6 text-ash/70">{m.role}</p>
               <h3 className="mt-5 text-[clamp(1.2rem,1.75vw,1.6rem)] font-normal leading-[1.18] tracking-[-0.025em] text-navy">
                 {m.name}
               </h3>

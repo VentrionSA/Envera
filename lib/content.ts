@@ -29,6 +29,7 @@ export type GroupMember = {
   blurb: string;
   href: string | null;
   current: boolean;
+  photo: { src: string; w: number; h: number; alt: string };
 };
 
 export const GROUP: {
@@ -50,6 +51,7 @@ export const GROUP: {
         "Energy products, fertilisers and industrial materials, moved from refinery and plant into industrial and commercial markets.",
       href: null,
       current: true,
+      photo: { src: "/photos/baku.jpg", w: 1400, h: 788, alt: "The waterfront skyline of Baku, Azerbaijan" },
     },
     {
       name: "Open Sea for Sand & Aggregate Co. W.L.L.",
@@ -59,6 +61,7 @@ export const GROUP: {
         "Land reclamation, dredging and marine construction across the Gulf, in the group since its founding in 2006.",
       href: "https://opensea-bh.com",
       current: false,
+      photo: { src: "/photos/bahrain.jpg", w: 1400, h: 893, alt: "A dredging vessel off the Manama, Bahrain waterfront" },
     },
   ],
 };
@@ -147,6 +150,17 @@ export const STANDPOINTS = [
     title: "Reliability before volume",
     body: "A cargo that arrives on specification and on time is worth more than one bought cheaply. Envera would rather turn a trade down than take one it cannot honour.",
   },
+];
+
+export const ABOUT_PHOTOS = [
+  { src: "/photos/refinery.jpg", w: 1400, h: 934, caption: "Refinery storage", alt: "An oil refinery's storage tanks at a port terminal" },
+  { src: "/photos/baku.jpg", w: 1400, h: 788, caption: "Baku", alt: "The waterfront skyline of Baku, Azerbaijan" },
+];
+
+export const TRADE_PHOTOS = [
+  { src: "/photos/sulphur.jpg", w: 1100, h: 829, caption: "Sulphur", alt: "Piles of granular sulphur at a bulk terminal" },
+  { src: "/photos/urea-bags.jpg", w: 1100, h: 600, caption: "Bagged urea", alt: "Stacked bags of urea fertiliser in a warehouse" },
+  { src: "/photos/terminal.jpg", w: 1100, h: 614, caption: "Container terminal", alt: "Gantry cranes at a container terminal" },
 ];
 
 export const NAV = [
