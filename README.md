@@ -41,5 +41,6 @@ the company's Instagram at 640px and graded down a little in saturation so they
 sit on the navy. They are used at band size in the Trade section and nothing asks
 the browser to upscale them; higher-resolution originals would let them run wider.
 
-`public/og.png` is the Open Graph image: a snapshot of the home page at 1200x630,
-with the navigation links hidden. Retake it whenever the hero changes.
+`public/og.jpg` is the Open Graph image: a snapshot of the home page at 1200x630,
+with the navigation links hidden. Keep it a small JPEG — WhatsApp skips preview
+images that are too heavy. Retake it whenever the hero changes.
