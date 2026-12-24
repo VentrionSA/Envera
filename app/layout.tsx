@@ -21,8 +21,18 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en",
     siteName: "Envera Holding",
+    url: "/",
+    // public/og.png is a snapshot of the home page itself, taken at the Open Graph
+    // frame. Regenerate it whenever the hero changes.
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Envera Holding — refined fuels, oils, gas, sulphur and urea" }],
   },
-  twitter: { card: "summary_large_image", title: "Envera Holding", description },
+  twitter: {
+    card: "summary_large_image",
+    title: "Envera Holding — Commodities trading, Baku",
+    description,
+    images: ["/og.png"],
+  },
+  alternates: { canonical: "/" },
   icons: { icon: "/mark.png", apple: "/mark.png" },
   robots: { index: true, follow: true },
 };
