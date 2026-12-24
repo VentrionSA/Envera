@@ -180,7 +180,14 @@ export function Contact() {
     { k: "Group", v: GROUP.parent.location },
   ];
   if (COMPANY.email) lines.push({ k: "Trade desk", v: COMPANY.email, href: `mailto:${COMPANY.email}` });
-  if (COMPANY.phone) lines.push({ k: "Telephone", v: COMPANY.phone, href: `tel:${COMPANY.phone.replace(/\s/g, "")}` });
+  if (COMPANY.phone) {
+    const dialable = !COMPANY.phone.includes("*");
+    lines.push({
+      k: "Telephone",
+      v: COMPANY.phone,
+      href: dialable ? `tel:${COMPANY.phone.replace(/\s/g, "")}` : undefined,
+    });
+  }
   lines.push({ k: "Instagram", v: COMPANY.instagramHandle, href: COMPANY.instagram });
 
   return (
@@ -203,9 +210,9 @@ export function Contact() {
         </Reveal>
 
         <Reveal>
-          <dl className="mt-12 grid sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+          <dl className="mt-12 grid gap-x-8 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 xl:grid-cols-5">
             {lines.map((l) => (
-              <div key={l.k} className="row-rule-dark py-7 sm:px-8 sm:first:pl-0 lg:first:pl-0">
+              <div key={l.k} className="row-rule-dark py-7">
                 <dt className="label text-steel">{l.k}</dt>
                 <dd className="mt-3 text-[1.05rem] text-ice lg:text-[1.15rem]">
                   {l.href ? (

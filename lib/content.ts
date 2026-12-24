@@ -16,9 +16,10 @@ export const COMPANY: {
   hq: { city: "Baku", country: "Azerbaijan" },
   instagram: "https://www.instagram.com/envera.global/",
   instagramHandle: "@envera.global",
-  // Set these when the trade desk address and line are confirmed; blank entries are not rendered.
-  email: "",
-  phone: "",
+  // Blank entries are not rendered. The telephone is a placeholder until the real
+  // line is given: while it carries asterisks it is shown as plain text, not a dial link.
+  email: "info@enveraholding.com",
+  phone: "+973 **** ****",
 };
 
 export type GroupMember = {

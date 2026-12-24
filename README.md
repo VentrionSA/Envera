@@ -30,8 +30,9 @@ npm run typecheck
 
 ## Still to fill in
 
-`COMPANY.email` and `COMPANY.phone` in `lib/content.ts` are empty and their rows
-are not rendered. Add the trade desk address and line and they appear in Contact.
+`COMPANY.phone` in `lib/content.ts` is a placeholder, `+973 **** ****`. While it
+carries asterisks Contact shows it as plain text rather than a dial link; replace
+it with the real number and it becomes a `tel:` link on its own.
 
 ## Images
 
