@@ -1,7 +1,8 @@
 import { Reveal } from "./Reveal";
 import { CorridorMap } from "./CorridorMap";
 import { Globe } from "./Globe";
-import { ABOUT_VERBATIM, COMPANY, GROUP, HANDLING, PRODUCTS, STANDPOINTS } from "@/lib/content";
+import Image from "next/image";
+import { ABOUT_VERBATIM, COMPANY, GROUP, HANDLING, PHOTOS, PRODUCTS, STANDPOINTS } from "@/lib/content";
 
 function Label({ children, tone = "dark" }: { children: React.ReactNode; tone?: "dark" | "light" }) {
   return <p className={`label ${tone === "dark" ? "text-ash" : "text-steel"}`}>{children}</p>;
@@ -90,6 +91,24 @@ export function Trade() {
               <p className="text-[1.1rem] font-medium tracking-[-0.01em] text-ice">{h.k}</p>
               <p className="mt-3 text-[0.92rem] leading-[1.62] text-ice/55">{h.v}</p>
             </div>
+          ))}
+        </Reveal>
+
+        <Reveal className="mt-12 grid gap-5 sm:grid-cols-3 lg:mt-16 lg:gap-7">
+          {PHOTOS.map((ph, i) => (
+            <figure key={ph.src} style={{ transitionDelay: `${i * 70}ms` }}>
+              <div className="relative aspect-[4/3] overflow-hidden bg-navy-mid/30">
+                <Image
+                  src={ph.src}
+                  alt={ph.alt}
+                  width={ph.w}
+                  height={ph.h}
+                  sizes="(min-width: 640px) 33vw, 100vw"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <figcaption className="label mt-4 text-steel">{ph.caption}</figcaption>
+            </figure>
           ))}
         </Reveal>
       </div>

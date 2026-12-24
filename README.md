@@ -36,5 +36,10 @@ it with the real number and it becomes a `tel:` link on its own.
 
 ## Images
 
-The site carries no photography. The slots for it are the hero and the band above
-Contact; Envera's own operational photographs belong there rather than stock.
+`public/photos/` holds three of Envera's own operational photographs, taken from
+the company's Instagram at 640px and graded down a little in saturation so they
+sit on the navy. They are used at band size in the Trade section and nothing asks
+the browser to upscale them; higher-resolution originals would let them run wider.
+
+`public/og.png` is the Open Graph image: a snapshot of the home page at 1200x630,
+with the navigation links hidden. Retake it whenever the hero changes.
