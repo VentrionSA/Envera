@@ -155,12 +155,15 @@ export const STANDPOINTS = [
 export const ABOUT_PHOTOS = [
   { src: "/photos/refinery.jpg", w: 1400, h: 934, caption: "Refinery storage", alt: "An oil refinery's storage tanks at a port terminal" },
   { src: "/photos/baku.jpg", w: 1400, h: 788, caption: "Baku", alt: "The waterfront skyline of Baku, Azerbaijan" },
+  { src: "/photos/staff.jpg", w: 1200, h: 801, caption: "On site", alt: "Two Envera staff at a refinery valve station" },
 ];
 
 export const TRADE_PHOTOS = [
   { src: "/photos/sulphur.jpg", w: 1100, h: 829, caption: "Sulphur", alt: "Piles of granular sulphur at a bulk terminal" },
   { src: "/photos/urea-bags.jpg", w: 1100, h: 600, caption: "Bagged urea", alt: "Stacked bags of urea fertiliser in a warehouse" },
   { src: "/photos/terminal.jpg", w: 1100, h: 614, caption: "Container terminal", alt: "Gantry cranes at a container terminal" },
+  { src: "/photos/drums.jpg", w: 1300, h: 866, caption: "Drummed", alt: "Blue steel drums labelled flammable liquid, palletised for shipment" },
+  { src: "/photos/corridor-map.jpg", w: 900, h: 1125, caption: "The transit corridor", alt: "A map of the Caspian transit corridor through Azerbaijan" },
 ];
 
 export const NAV = [

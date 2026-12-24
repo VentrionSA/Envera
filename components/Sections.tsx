@@ -35,7 +35,7 @@ export function About() {
           </div>
         </Reveal>
 
-        <Reveal className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16">
+        <Reveal className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
           {ABOUT_PHOTOS.map((ph) => (
             <Photo key={ph.src} {...ph} />
           ))}
