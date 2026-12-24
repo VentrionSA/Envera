@@ -44,18 +44,24 @@ export function Portfolio() {
         </Reveal>
 
         <ul className="mt-10 lg:mt-14">
-          {PRODUCTS.map((p, i) => (
-            <Reveal as="li" key={p.no} delay={i * 50} className="prow row-rule">
-              <div className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-5 gap-y-2.5 py-6 lg:grid-cols-[3.5rem_minmax(0,15rem)_minmax(0,1fr)_minmax(0,15rem)] lg:gap-x-10 lg:py-7">
-                <span className="label text-ash/70">{p.no}</span>
-                <h3 className="text-[clamp(1.12rem,1.6vw,1.5rem)] font-normal tracking-[-0.02em] text-navy">{p.name}</h3>
-                <p className="col-start-2 max-w-[48ch] text-[0.95rem] leading-[1.6] text-ash lg:col-start-3 lg:text-[1rem]">
-                  {p.line}
-                </p>
-                <p className="label col-start-2 text-ash/60 lg:col-start-4 lg:text-right">{p.detail.join(" · ")}</p>
-              </div>
-            </Reveal>
-          ))}
+          {PRODUCTS.map((p, i) => {
+            const isSulphur = p.name === "Sulphur";
+            return (
+              <Reveal as="li" key={p.no} delay={i * 50} className="prow row-rule">
+                <div
+                  className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-5 gap-y-2.5 border-l-2 py-6 pl-4 -ml-4 lg:grid-cols-[3.5rem_minmax(0,15rem)_minmax(0,1fr)_minmax(0,15rem)] lg:gap-x-10 lg:py-7"
+                  style={{ borderColor: isSulphur ? "var(--color-sulphur)" : "transparent" }}
+                >
+                  <span className={`label ${isSulphur ? "text-[#b9a53a]" : "text-ash/70"}`}>{p.no}</span>
+                  <h3 className="text-[clamp(1.12rem,1.6vw,1.5rem)] font-normal tracking-[-0.02em] text-navy">{p.name}</h3>
+                  <p className="col-start-2 max-w-[48ch] text-[0.95rem] leading-[1.6] text-ash lg:col-start-3 lg:text-[1rem]">
+                    {p.line}
+                  </p>
+                  <p className="label col-start-2 text-ash/60 lg:col-start-4 lg:text-right">{p.detail.join(" · ")}</p>
+                </div>
+              </Reveal>
+            );
+          })}
         </ul>
       </div>
     </section>

@@ -48,7 +48,7 @@ export function Hero() {
         {/* Product strip, hairline-ruled, reading like a board. */}
         <ul className="row-rule-dark mt-11 flex flex-wrap gap-x-7 gap-y-1 pt-5 lg:mt-14 lg:justify-between lg:gap-x-4">
           {STRIP.map((s) => (
-            <li key={s} className="label py-1.5 text-ice/55">
+            <li key={s} className={`label py-1.5 ${s === "Sulphur" ? "text-[#e9d45e]/90" : "text-ice/55"}`}>
               {s}
             </li>
           ))}

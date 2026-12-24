@@ -12,6 +12,9 @@
   --color-ash: #5d666f;
   --color-rule: rgba(3, 23, 60, 0.16);
   --color-rule-dark: rgba(233, 240, 250, 0.18);
+  /* Sulphur yellow — a single, sparing accent for the one product it names,
+     never a second action colour. Keep it rare: it reads as an ingredient, not a brand hue. */
+  --color-sulphur: #e9d45e;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, "SFMono-Regular", Menlo, monospace;
