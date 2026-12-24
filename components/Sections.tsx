@@ -2,7 +2,7 @@ import { Reveal } from "./Reveal";
 import { CorridorMap } from "./CorridorMap";
 import { Globe } from "./Globe";
 import Image from "next/image";
-import { ABOUT_VERBATIM, COMPANY, GROUP, HANDLING, PHOTOS, PRODUCTS, STANDPOINTS } from "@/lib/content";
+import { ABOUT_VERBATIM, ABOUT_PHOTOS, COMPANY, GROUP, HANDLING, PHOTOS, PRODUCTS, STANDPOINTS } from "@/lib/content";
 
 function Label({ children, tone = "dark" }: { children: React.ReactNode; tone?: "dark" | "light" }) {
   return <p className={`label ${tone === "dark" ? "text-ash" : "text-steel"}`}>{children}</p>;
@@ -24,6 +24,24 @@ export function About() {
               {ABOUT_VERBATIM}
             </p>
           </div>
+        </Reveal>
+
+        <Reveal className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:gap-7">
+          {ABOUT_PHOTOS.map((ph, i) => (
+            <figure key={ph.src} style={{ transitionDelay: `${i * 70}ms` }}>
+              <div className="relative aspect-[16/10] overflow-hidden bg-navy-mid/10">
+                <Image
+                  src={ph.src}
+                  alt={ph.alt}
+                  width={ph.w}
+                  height={ph.h}
+                  sizes="(min-width: 640px) 50vw, 100vw"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <figcaption className="label mt-4 text-ash/70">{ph.caption}</figcaption>
+            </figure>
+          ))}
         </Reveal>
       </div>
     </section>

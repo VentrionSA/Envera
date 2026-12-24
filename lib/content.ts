@@ -159,6 +159,11 @@ export const NAV = [
 // Envera's own operational photographs. They come off the company's Instagram at
 // 640px, so they are used at band size rather than full bleed; nothing on the page
 // asks the browser to upscale them.
+export const ABOUT_PHOTOS = [
+  { src: "/photos/trucks.jpg", w: 640, h: 480, caption: "Container trucking", alt: "A line of container trucks loaded for onward transport" },
+  { src: "/photos/bagging.jpg", w: 640, h: 360, caption: "Bagging line", alt: "A plant floor filling and stacking one-tonne bags" },
+];
+
 export const PHOTOS = [
   { src: "/photos/urea.jpg", w: 640, h: 350, caption: "Granular urea", alt: "Granular urea falling from a chute onto the pile" },
   { src: "/photos/quay.jpg", w: 640, h: 482, caption: "Quayside handling", alt: "A gantry crane over a line of trucks loaded with one-tonne bags" },
