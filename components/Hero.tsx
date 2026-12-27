@@ -7,8 +7,15 @@ export function Hero() {
   return (
     <section id="top" className="grain relative isolate overflow-hidden bg-navy">
       {/* The mark's globe: turning, with a satellite tracking its orbit ring — a live desk, not a drawing. */}
-      <div className="pointer-events-none absolute -right-[26%] top-1/2 -z-10 -translate-y-1/2 text-ice/[0.09] sm:-right-[16%] lg:right-[-9%]">
-        <Globe size={880} strokeWidth={1} spin satellite glow className="h-[min(112vw,900px)] w-[min(112vw,900px)]" />
+      <div className="pointer-events-none absolute right-0 top-1/2 -z-10 -translate-y-1/2 text-ice/[0.09] sm:-right-[16%] lg:right-[-9%]">
+        <Globe
+          size={880}
+          strokeWidth={1}
+          spin
+          satellite
+          glow
+          className="h-[min(78vw,900px)] w-[min(78vw,900px)] sm:h-[min(112vw,900px)] sm:w-[min(112vw,900px)]"
+        />
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-navy-deep to-transparent" />
 
