@@ -23,7 +23,6 @@ function Photo({
   alt,
   caption,
   note,
-  tone = "light",
 }: {
   src: string;
   w: number;
@@ -33,17 +32,15 @@ function Photo({
   note?: string;
   tone?: "light" | "dark";
 }) {
+  // The label is burned onto the photograph itself, not appended below it: there is no
+  // scroll position, cache state or screen size at which the image can be seen without it.
   return (
-    <figure className="overflow-hidden">
+    <figure className="photo-caption relative isolate overflow-hidden">
       <Image src={src} alt={alt} width={w} height={h} className="h-full w-full object-cover" sizes="(min-width: 1024px) 33vw, 100vw" />
       {caption ? (
-        <figcaption className={`${tone === "dark" ? "row-rule-dark" : "row-rule"} mt-4 pt-3`}>
-          <span className={`label ${tone === "dark" ? "text-steel" : "text-ash/55"}`}>{caption}</span>
-          {note ? (
-            <p className={`mt-1.5 max-w-[32ch] text-[0.92rem] leading-[1.4] ${tone === "dark" ? "text-ice/75" : "text-navy/80"}`}>
-              {note}
-            </p>
-          ) : null}
+        <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-5 pb-5 pt-14">
+          <span className="label text-ice/75">{caption}</span>
+          {note ? <p className="mt-1.5 max-w-[32ch] text-[0.92rem] leading-[1.35] text-ice">{note}</p> : null}
         </figcaption>
       ) : null}
     </figure>

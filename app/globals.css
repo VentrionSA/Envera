@@ -293,3 +293,14 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .status-dot::after { animation: none; opacity: 0; }
 }
+
+/* ---- Photo captions: burned onto the image, never appended below it ------ */
+
+.photo-caption::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(1, 7, 20, 0.94) 0%, rgba(1, 7, 20, 0.78) 28%, rgba(1, 7, 20, 0.2) 58%, rgba(1, 7, 20, 0) 75%);
+}
