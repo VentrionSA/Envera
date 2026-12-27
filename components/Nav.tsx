@@ -5,15 +5,7 @@ import { Lockup } from "./Globe";
 import { NAV } from "@/lib/content";
 
 export function Nav() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -24,11 +16,7 @@ export function Nav() {
 
   return (
     <>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-500 ${
-          scrolled || open ? "nav-glass" : "border-b border-transparent"
-        }`}
-      >
+      <header className="nav-glass fixed inset-x-0 top-0 z-50">
         <div className="shell flex h-16 items-center justify-between lg:h-20">
           <a href="#top" aria-label="Envera Holding, back to top">
             <Lockup />
