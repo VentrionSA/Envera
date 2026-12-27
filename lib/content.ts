@@ -155,7 +155,7 @@ export const STANDPOINTS = [
 export const ABOUT_PHOTOS = [
   { src: "/photos/refinery.jpg", w: 1400, h: 934, caption: "Refinery storage", alt: "An oil refinery's storage tanks at a port terminal" },
   { src: "/photos/baku.jpg", w: 1400, h: 788, caption: "Baku", alt: "The waterfront skyline of Baku, Azerbaijan" },
-  { src: "/photos/staff.jpg", w: 1200, h: 801, caption: "On site", alt: "Two Envera staff at a refinery valve station" },
+  { src: "/photos/granular-hall.jpg", w: 1300, h: 975, caption: "Bulk storage", alt: "A granular bulk product stored inside a warehouse hall" },
 ];
 
 export const TRADE_PHOTOS = [
@@ -168,8 +168,156 @@ export const TRADE_PHOTOS = [
 
 export const NAV = [
   { label: "Portfolio", href: "#portfolio" },
+  { label: "Products", href: "#products" },
   { label: "Trade", href: "#trade" },
   { label: "Group", href: "#group" },
   { label: "Contact", href: "#contact" },
 ];
 
+
+/* ---- Featured grades: the four products with a full specification sheet ---- */
+
+export type SpecRow = { k: string; v: string };
+
+export type FeaturedProduct = {
+  id: string;
+  name: string;
+  tag: string;
+  photo: { src: string; w: number; h: number; alt: string };
+  pills: string[];
+  summary: string;
+  specs: SpecRow[];
+  terms: string[];
+};
+
+export const FEATURED_PRODUCTS: FeaturedProduct[] = [
+  {
+    id: "bitumen-6070",
+    name: "Bitumen 60/70",
+    tag: "Road construction grade",
+    photo: { src: "/photos/tank-farm-dusk.jpg", w: 1600, h: 1200, alt: "Bitumen storage tanks and drums at a terminal at dusk" },
+    pills: ["Pen 60/70", "Drums · Bulk", "FOB / CFR"],
+    summary: "Penetration-grade paving bitumen, drummed or in bulk, for road and infrastructure work.",
+    specs: [
+      { k: "Penetration (25°C)", v: "60–70 dmm" },
+      { k: "Softening point", v: "46–54 °C" },
+      { k: "Flash point", v: "≥ 250 °C" },
+      { k: "Ductility (25°C)", v: "≥ 100 cm" },
+      { k: "Packaging", v: "180 kg new steel drums, or bulk tanker / bitutainer" },
+      { k: "Origin", v: "Central Asian refineries" },
+      { k: "Incoterms", v: "FOB Baku · CFR / CIF on request" },
+    ],
+    terms: ["ICPO", "FCO", "LC", "CAD"],
+  },
+  {
+    id: "urea-n46",
+    name: "Urea N46",
+    tag: "Prilled & granular fertiliser",
+    photo: { src: "/photos/granular-hall.jpg", w: 1300, h: 975, alt: "A pile of granular urea fertiliser inside a storage hall" },
+    pills: ["N 46% min", "Prilled · Granular", "Bulk · Bags · Containers"],
+    summary: "Agricultural-grade urea at 46% nitrogen, prilled or granular, bulk or bagged.",
+    specs: [
+      { k: "Nitrogen (N)", v: "46.0% min" },
+      { k: "Biuret", v: "≤ 1.0%" },
+      { k: "Moisture", v: "≤ 0.5%" },
+      { k: "Form", v: "Prilled or granular, buyer's choice" },
+      { k: "Packaging", v: "50 kg PP bags, 1 t jumbo bags, or bulk vessel" },
+      { k: "Origin", v: "Central Asian producers" },
+      { k: "Incoterms", v: "FOB · CFR · CIF" },
+    ],
+    terms: ["ICPO", "SCO", "LC", "TT"],
+  },
+  {
+    id: "granular-sulphur",
+    name: "Granular Sulphur",
+    tag: "Formed sulphur, bulk or bagged",
+    photo: { src: "/photos/sulphur-dusk.jpg", w: 1400, h: 1050, alt: "Piles of granular sulphur at a bulk export terminal" },
+    pills: ["Purity 99.5%+", "Granular · Lump", "Bulk vessel"],
+    summary: "Formed granular sulphur recovered from refinery desulphurisation, for fertiliser and chemical feedstock.",
+    specs: [
+      { k: "Purity (S)", v: "99.5% min" },
+      { k: "Ash content", v: "≤ 0.1%" },
+      { k: "Moisture", v: "≤ 0.5%" },
+      { k: "Form", v: "Granular (2–4 mm) or lump" },
+      { k: "Packaging", v: "Bulk vessel, or 1 t jumbo bags" },
+      { k: "Origin", v: "Central Asian refinery desulphurisation units" },
+      { k: "Incoterms", v: "FOB · CFR" },
+    ],
+    terms: ["ICPO", "FCO", "LC", "CAD"],
+  },
+  {
+    id: "en590-diesel",
+    name: "EN590 Diesel",
+    tag: "Automotive gas oil",
+    photo: { src: "/photos/refinery.jpg", w: 1400, h: 934, alt: "An oil refinery and storage terminal at a port" },
+    pills: ["CFPP to spec", "Bulk tanker", "FOB / CIF"],
+    summary: "EN590-specification automotive gas oil, lifted at the refinery and delivered by bulk tanker.",
+    specs: [
+      { k: "Standard", v: "EN590" },
+      { k: "Sulphur", v: "≤ 10 ppm" },
+      { k: "Cetane number", v: "≥ 51" },
+      { k: "Density (15°C)", v: "820–845 kg/m³" },
+      { k: "CFPP", v: "To destination climate, on request" },
+      { k: "Packaging", v: "Bulk tanker truck, rail, or vessel" },
+      { k: "Incoterms", v: "FOB Baku · CIF on request" },
+    ],
+    terms: ["ICPO", "FCO", "LC", "TT"],
+  },
+];
+
+export const PAYMENT_TERMS: Record<string, string> = {
+  ICPO: "Irrevocable Corporate Purchase Order",
+  FCO: "Full Corporate Offer",
+  SCO: "Soft Corporate Offer",
+  LC: "Letter of Credit",
+  TT: "Telegraphic Transfer",
+  CAD: "Cash Against Documents",
+};
+
+/* ---- Industries & markets --------------------------------------------- */
+
+export const INDUSTRIES = [
+  "Fertilizer & agricultural inputs",
+  "Road construction & infrastructure",
+  "Industrial manufacturing",
+  "Energy & downstream distribution",
+  "International trading houses",
+  "Ports, terminals & maritime logistics",
+];
+
+/* ---- How we work: the trade workflow ----------------------------------- */
+
+export const WORKFLOW = [
+  { no: "01", title: "Buyer Inquiry" },
+  { no: "02", title: "Buyer & Requirement Screening" },
+  { no: "03", title: "Specification & Commercial Alignment" },
+  { no: "04", title: "Supplier Confirmation" },
+  { no: "05", title: "Formal Offer & Documentation" },
+  { no: "06", title: "Contract & Banking Coordination" },
+  { no: "07", title: "Logistics & Shipment Follow-up" },
+];
+
+/* ---- What we do ---------------------------------------------------------- */
+
+export const WHAT_WE_DO = [
+  {
+    no: "01",
+    title: "International Commodity Trading",
+    body: "Coordination of buyer requirements, commercial offers and transaction milestones across sulphur, fertilizers, bitumen and petroleum products.",
+  },
+  {
+    no: "02",
+    title: "Product Sourcing & Specification Alignment",
+    body: "Translate purchase requirements into a clear sourcing brief covering grade, analysis, quantity, packaging and destination.",
+  },
+  {
+    no: "03",
+    title: "Commercial Negotiation & Coordination",
+    body: "Coordinate offer discussions, delivery terms, payment proposals and the information exchanged between buyers and suppliers.",
+  },
+  {
+    no: "04",
+    title: "Trade Documentation",
+    body: "Organize the document workflow from RFQ, LOI and ICPO through the commercial offer and contract, and coordinate shipment-document requirements.",
+  },
+];

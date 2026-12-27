@@ -1,6 +1,7 @@
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
-import { About, Portfolio, Trade, Standpoints, Group, Contact } from "@/components/Sections";
+import { Products } from "@/components/Products";
+import { About, Portfolio, Trade, Industries, Workflow, WhatWeDo, Standpoints, Group, Contact } from "@/components/Sections";
 import { Footer } from "@/components/Footer";
 
 export default function Page() {
@@ -11,7 +12,11 @@ export default function Page() {
         <Hero />
         <About />
         <Portfolio />
+        <Products />
+        <Industries />
         <Trade />
+        <WhatWeDo />
+        <Workflow />
         <Standpoints />
         <Group />
         <Contact />

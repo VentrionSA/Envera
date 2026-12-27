@@ -2,7 +2,19 @@ import Image from "next/image";
 import { Reveal } from "./Reveal";
 import { CorridorMap } from "./CorridorMap";
 import { Globe } from "./Globe";
-import { ABOUT_VERBATIM, ABOUT_PHOTOS, COMPANY, GROUP, HANDLING, PRODUCTS, STANDPOINTS, TRADE_PHOTOS } from "@/lib/content";
+import {
+  ABOUT_VERBATIM,
+  ABOUT_PHOTOS,
+  COMPANY,
+  GROUP,
+  HANDLING,
+  INDUSTRIES,
+  PRODUCTS,
+  STANDPOINTS,
+  TRADE_PHOTOS,
+  WHAT_WE_DO,
+  WORKFLOW,
+} from "@/lib/content";
 
 function Photo({ src, w, h, alt, caption }: { src: string; w: number; h: number; alt: string; caption?: string }) {
   return (
@@ -261,6 +273,116 @@ export function Contact() {
             ))}
           </dl>
         </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ---- Industries & Markets ------------------------------------------------ */
+
+export function Industries() {
+  return (
+    <section id="industries" className="relative isolate overflow-hidden bg-paper py-20 lg:py-28">
+      <div className="pointer-events-none absolute inset-0 -z-10">
+        <Image
+          src="/photos/terminal.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover opacity-[0.07]"
+        />
+      </div>
+
+      <div className="shell">
+        <Reveal className="row-rule grid gap-8 pt-8 lg:grid-cols-[minmax(0,12rem)_minmax(0,1fr)] lg:gap-14">
+          <Label>Industries &amp; markets</Label>
+          <h2 className="max-w-[26ch] text-[clamp(1.7rem,3.1vw,2.8rem)] font-light leading-[1.06] tracking-[-0.03em] text-navy">
+            Built around trade-intensive supply chains.
+          </h2>
+        </Reveal>
+
+        <div className="mt-10 grid gap-px bg-rule sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+          {INDUSTRIES.map((ind, i) => (
+            <Reveal key={ind} delay={i * 50} className="bg-paper px-0 py-7 sm:px-7 sm:first:pl-0 lg:px-8 lg:first:pl-0">
+              <p className="label text-ash/50">0{i + 1}</p>
+              <p className="mt-4 max-w-[22ch] text-[1.05rem] leading-[1.35] tracking-[-0.01em] text-navy">{ind}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---- How we work: the trade workflow -------------------------------------- */
+
+export function Workflow() {
+  return (
+    <section id="workflow" className="bg-paper py-20 lg:py-28">
+      <div className="shell">
+        <Reveal className="row-rule grid gap-8 pt-8 lg:grid-cols-[minmax(0,12rem)_minmax(0,1fr)] lg:gap-14">
+          <Label>How we work</Label>
+          <h2 className="max-w-[26ch] text-[clamp(1.7rem,3.1vw,2.8rem)] font-light leading-[1.06] tracking-[-0.03em] text-navy">
+            From a documented inquiry to shipment follow-up.
+          </h2>
+        </Reveal>
+
+        <Reveal className="mt-10 lg:mt-14">
+          <ol className="flex flex-col sm:grid sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4 lg:gap-x-6">
+            {WORKFLOW.map((w, i) => (
+              <li key={w.no} className="row-rule flex items-start gap-4 py-5 lg:flex-col lg:items-start lg:gap-0 lg:py-0 lg:pt-6">
+                <span className="label shrink-0 text-ash/50 lg:mb-3">{w.no}</span>
+                <p className="text-[0.98rem] leading-[1.4] tracking-[-0.01em] text-navy">{w.title}</p>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ---- What we do ------------------------------------------------------------ */
+
+export function WhatWeDo() {
+  return (
+    <section id="what-we-do" className="grain relative isolate overflow-hidden bg-navy-deep py-20 lg:py-28">
+      <div className="pointer-events-none absolute inset-0 -z-10">
+        <Image
+          src="/photos/tank-farm-dusk.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover opacity-[0.16]"
+        />
+        <div className="absolute inset-0 bg-navy-deep/60" />
+      </div>
+
+      <div className="shell">
+        <Reveal className="row-rule-dark grid gap-8 pt-8 lg:grid-cols-[minmax(0,12rem)_minmax(0,1fr)] lg:gap-14">
+          <Label tone="light">What we do</Label>
+          <div>
+            <h2 className="max-w-[22ch] text-[clamp(1.7rem,3.1vw,2.8rem)] font-light leading-[1.06] tracking-[-0.03em] text-ice">
+              Specialist support across the trade workflow.
+            </h2>
+            <p className="mt-6 max-w-[58ch] text-[clamp(0.97rem,1.05vw,1.08rem)] leading-[1.7] text-ice/65">
+              Product sourcing, commercial discussions, documentation and shipment planning in one coordinated
+              process.
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="mt-10 grid gap-x-16 gap-y-10 lg:mt-16 lg:grid-cols-2 lg:gap-y-14">
+          {WHAT_WE_DO.map((w, i) => (
+            <Reveal key={w.no} delay={i * 60} className="row-rule-dark pt-7">
+              <p className="label text-steel">{w.no}</p>
+              <h3 className="mt-4 max-w-[30ch] text-[clamp(1.1rem,1.5vw,1.38rem)] font-normal leading-[1.22] tracking-[-0.02em] text-ice">
+                {w.title}
+              </h3>
+              <p className="mt-4 max-w-[52ch] text-[0.98rem] leading-[1.72] text-ice/65">{w.body}</p>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

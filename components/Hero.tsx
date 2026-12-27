@@ -29,19 +29,19 @@ export function Hero() {
 
         <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 lg:mt-10">
           <a
+            href="#portfolio"
+            className="inline-flex items-center justify-center gap-3 border border-ice/30 px-7 py-4 sm:justify-start text-[0.82rem] font-medium tracking-[0.1em] text-ice uppercase transition-colors duration-300 hover:border-ice/70"
+          >
+            Portfolio
+          </a>
+          <a
             href="#contact"
-            className="group inline-flex items-center justify-center gap-3 bg-ice px-7 py-4 sm:justify-start text-[0.82rem] font-medium tracking-[0.1em] text-navy uppercase transition-colors duration-300 hover:bg-white"
+            className="btn-sulphur group inline-flex items-center justify-center gap-3 px-7 py-4 sm:justify-start text-[0.82rem] font-medium tracking-[0.1em] text-navy uppercase transition-colors duration-300"
           >
             Trade inquiries
             <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true" className="transition-transform duration-400 group-hover:translate-x-1">
               <path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" strokeWidth="1.4" />
             </svg>
-          </a>
-          <a
-            href="#portfolio"
-            className="inline-flex items-center justify-center gap-3 border border-ice/30 px-7 py-4 sm:justify-start text-[0.82rem] font-medium tracking-[0.1em] text-ice uppercase transition-colors duration-300 hover:border-ice/70"
-          >
-            Portfolio
           </a>
         </div>
 

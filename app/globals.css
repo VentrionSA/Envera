@@ -12,9 +12,9 @@
   --color-ash: #5d666f;
   --color-rule: rgba(3, 23, 60, 0.16);
   --color-rule-dark: rgba(233, 240, 250, 0.18);
-  /* Sulphur yellow — a single, sparing accent for the one product it names,
-     never a second action colour. Keep it rare: it reads as an ingredient, not a brand hue. */
+  /* Sulphur yellow — the product accent, and (by owner's request) the hero's primary action colour. */
   --color-sulphur: #e9d45e;
+  --color-sulphur-light: #f3e488;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -161,4 +161,75 @@ body {
   opacity: 0.16;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- Sulphur CTA button --------------------------------------------------- */
+
+.btn-sulphur { background-color: var(--color-sulphur); }
+.btn-sulphur:hover { background-color: var(--color-sulphur-light); }
+
+/* ---- Pills (spec tags, payment-instrument legend) ------------------------- */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.3em 0.75em;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.pill-dark { background: rgba(233, 240, 250, 0.08); color: var(--color-ice); border: 1px solid rgba(233, 240, 250, 0.14); }
+.pill-light { background: rgba(3, 23, 60, 0.05); color: var(--color-navy); border: 1px solid rgba(3, 23, 60, 0.12); }
+
+/* ---- Product / content cards --------------------------------------------- */
+
+.card-dark {
+  background: rgba(233, 240, 250, 0.03);
+  border: 1px solid rgba(233, 240, 250, 0.1);
+  transition: border-color 400ms ease, background-color 400ms ease, transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+  .card-dark:hover { border-color: rgba(233, 240, 250, 0.26); background: rgba(233, 240, 250, 0.055); transform: translateY(-2px); }
+}
+
+/* ---- Modal ---------------------------------------------------------------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(2, 10, 26, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: modal-fade 300ms ease both;
+}
+@media (min-width: 640px) {
+  .modal-backdrop { align-items: center; padding: 1.5rem; }
+}
+@keyframes modal-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.modal-panel {
+  position: relative;
+  background: var(--color-navy);
+  color: var(--color-ice);
+  width: 100%;
+  max-width: 640px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border: 1px solid rgba(233, 240, 250, 0.14);
+  animation: modal-rise 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes modal-rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop, .modal-panel { animation: none; }
 }
