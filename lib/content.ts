@@ -277,12 +277,30 @@ export const PAYMENT_TERMS: Record<string, string> = {
 /* ---- Industries & markets --------------------------------------------- */
 
 export const INDUSTRIES = [
-  "Fertilizer & agricultural inputs",
-  "Road construction & infrastructure",
-  "Industrial manufacturing",
-  "Energy & downstream distribution",
-  "International trading houses",
-  "Ports, terminals & maritime logistics",
+  {
+    name: "Fertilizer & agricultural inputs",
+    photo: { src: "/photos/urea-bags.jpg", w: 1100, h: 600, alt: "Stacked bags of urea fertiliser in a warehouse" },
+  },
+  {
+    name: "Road construction & infrastructure",
+    photo: { src: "/photos/tank-farm-dusk.jpg", w: 1600, h: 1200, alt: "Bitumen storage tanks at a terminal at dusk" },
+  },
+  {
+    name: "Industrial manufacturing",
+    photo: { src: "/photos/drums.jpg", w: 1300, h: 866, alt: "Palletised steel drums for industrial shipment" },
+  },
+  {
+    name: "Energy & downstream distribution",
+    photo: { src: "/photos/refinery.jpg", w: 1400, h: 934, alt: "An oil refinery's storage tanks at a port terminal" },
+  },
+  {
+    name: "International trading houses",
+    photo: { src: "/photos/baku.jpg", w: 1400, h: 788, alt: "The waterfront skyline of Baku, Azerbaijan" },
+  },
+  {
+    name: "Ports, terminals & maritime logistics",
+    photo: { src: "/photos/terminal.jpg", w: 1100, h: 614, alt: "Gantry cranes at a container terminal" },
+  },
 ];
 
 /* ---- How we work: the trade workflow ----------------------------------- */
