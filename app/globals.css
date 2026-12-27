@@ -248,3 +248,48 @@ body {
     transform: translateY(-2px);
   }
 }
+
+/* ---- Hero globe: a travelling satellite on the orbit ring ---------------- */
+
+.globe-satellite {
+  offset-rotate: 0deg;
+  animation: globe-orbit 9s linear infinite;
+}
+.globe-satellite-halo {
+  animation-delay: -0.35s;
+}
+@keyframes globe-orbit {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .globe-satellite { animation: none; offset-distance: 0%; }
+}
+
+/* ---- Hero status badge ---------------------------------------------------- */
+
+.status-dot {
+  position: relative;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #4ade80;
+  flex-shrink: 0;
+}
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 999px;
+  background: #4ade80;
+  opacity: 0.55;
+  animation: status-pulse 2.2s cubic-bezier(0.3, 0, 0.5, 1) infinite;
+}
+@keyframes status-pulse {
+  0% { transform: scale(0.7); opacity: 0.55; }
+  75%, 100% { transform: scale(2.4); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .status-dot::after { animation: none; opacity: 0; }
+}

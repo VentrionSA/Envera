@@ -16,11 +16,36 @@ import {
   WORKFLOW,
 } from "@/lib/content";
 
-function Photo({ src, w, h, alt, caption }: { src: string; w: number; h: number; alt: string; caption?: string }) {
+function Photo({
+  src,
+  w,
+  h,
+  alt,
+  caption,
+  note,
+  tone = "light",
+}: {
+  src: string;
+  w: number;
+  h: number;
+  alt: string;
+  caption?: string;
+  note?: string;
+  tone?: "light" | "dark";
+}) {
   return (
     <figure className="overflow-hidden">
       <Image src={src} alt={alt} width={w} height={h} className="h-full w-full object-cover" sizes="(min-width: 1024px) 33vw, 100vw" />
-      {caption ? <figcaption className="label mt-3 text-ash/60">{caption}</figcaption> : null}
+      {caption ? (
+        <figcaption className={`${tone === "dark" ? "row-rule-dark" : "row-rule"} mt-4 pt-3`}>
+          <span className={`label ${tone === "dark" ? "text-steel" : "text-ash/55"}`}>{caption}</span>
+          {note ? (
+            <p className={`mt-1.5 max-w-[32ch] text-[0.92rem] leading-[1.4] ${tone === "dark" ? "text-ice/75" : "text-navy/80"}`}>
+              {note}
+            </p>
+          ) : null}
+        </figcaption>
+      ) : null}
     </figure>
   );
 }
@@ -129,7 +154,7 @@ export function Trade() {
 
         <Reveal className="mt-10 grid gap-5 sm:grid-cols-3 lg:mt-16">
           {TRADE_PHOTOS.map((ph) => (
-            <Photo key={ph.src} {...ph} />
+            <Photo key={ph.src} {...ph} tone="dark" />
           ))}
         </Reveal>
       </div>

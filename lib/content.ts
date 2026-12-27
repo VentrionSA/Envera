@@ -153,17 +153,73 @@ export const STANDPOINTS = [
 ];
 
 export const ABOUT_PHOTOS = [
-  { src: "/photos/refinery.jpg", w: 1400, h: 934, caption: "Refinery storage", alt: "An oil refinery's storage tanks at a port terminal" },
-  { src: "/photos/baku.jpg", w: 1400, h: 788, caption: "Baku", alt: "The waterfront skyline of Baku, Azerbaijan" },
-  { src: "/photos/granular-hall.jpg", w: 1300, h: 975, caption: "Bulk storage", alt: "A granular bulk product stored inside a warehouse hall" },
+  {
+    src: "/photos/refinery.jpg",
+    w: 1400,
+    h: 934,
+    caption: "Refinery storage",
+    note: "Storage tanks at one of the Central Asian refinery terminals Envera buys from.",
+    alt: "An oil refinery's storage tanks at a port terminal",
+  },
+  {
+    src: "/photos/baku.jpg",
+    w: 1400,
+    h: 788,
+    caption: "Baku",
+    note: "Envera's head office, on Baku's waterfront.",
+    alt: "The waterfront skyline of Baku, Azerbaijan",
+  },
+  {
+    src: "/photos/granular-hall.jpg",
+    w: 1300,
+    h: 975,
+    caption: "Bulk storage",
+    note: "Granular product held under cover ahead of loading.",
+    alt: "A granular bulk product stored inside a warehouse hall",
+  },
 ];
 
 export const TRADE_PHOTOS = [
-  { src: "/photos/sulphur.jpg", w: 1100, h: 829, caption: "Sulphur", alt: "Piles of granular sulphur at a bulk terminal" },
-  { src: "/photos/urea-bags.jpg", w: 1100, h: 600, caption: "Bagged urea", alt: "Stacked bags of urea fertiliser in a warehouse" },
-  { src: "/photos/terminal.jpg", w: 1100, h: 614, caption: "Container terminal", alt: "Gantry cranes at a container terminal" },
-  { src: "/photos/drums.jpg", w: 1300, h: 866, caption: "Drummed", alt: "Blue steel drums labelled flammable liquid, palletised for shipment" },
-  { src: "/photos/corridor-map.jpg", w: 900, h: 1125, caption: "The transit corridor", alt: "A map of the Caspian transit corridor through Azerbaijan" },
+  {
+    src: "/photos/sulphur.jpg",
+    w: 1100,
+    h: 829,
+    caption: "Sulphur",
+    note: "Granular sulphur at a bulk export terminal.",
+    alt: "Piles of granular sulphur at a bulk terminal",
+  },
+  {
+    src: "/photos/urea-bags.jpg",
+    w: 1100,
+    h: 600,
+    caption: "Bagged urea",
+    note: "Urea fertiliser bagged and palletised for onward shipment.",
+    alt: "Stacked bags of urea fertiliser in a warehouse",
+  },
+  {
+    src: "/photos/terminal.jpg",
+    w: 1100,
+    h: 614,
+    caption: "Container terminal",
+    note: "Gantry cranes loading containers for the next leg of the route.",
+    alt: "Gantry cranes at a container terminal",
+  },
+  {
+    src: "/photos/drums.jpg",
+    w: 1300,
+    h: 866,
+    caption: "Drummed",
+    note: "UN-certified steel drums, labelled and palletised for shipment.",
+    alt: "Blue steel drums labelled flammable liquid, palletised for shipment",
+  },
+  {
+    src: "/photos/corridor-map.jpg",
+    w: 900,
+    h: 1125,
+    caption: "The transit corridor",
+    note: "The Caspian transit route through Azerbaijan that Envera trades along.",
+    alt: "A map of the Caspian transit corridor through Azerbaijan",
+  },
 ];
 
 export const NAV = [

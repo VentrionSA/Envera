@@ -6,14 +6,18 @@ const STRIP = ["Refined fuels", "Crude & fuel oils", "Gas products", "Base oils"
 export function Hero() {
   return (
     <section id="top" className="grain relative isolate overflow-hidden bg-navy">
-      {/* The mark's globe, drawn large and faint. */}
-      <div className="pointer-events-none absolute -right-[26%] top-1/2 -z-10 -translate-y-1/2 text-ice/[0.05] sm:-right-[16%] lg:right-[-9%]">
-        <Globe size={880} strokeWidth={1} className="h-[min(112vw,900px)] w-[min(112vw,900px)]" />
+      {/* The mark's globe: turning, with a satellite tracking its orbit ring — a live desk, not a drawing. */}
+      <div className="pointer-events-none absolute -right-[26%] top-1/2 -z-10 -translate-y-1/2 text-ice/[0.09] sm:-right-[16%] lg:right-[-9%]">
+        <Globe size={880} strokeWidth={1} spin satellite glow className="h-[min(112vw,900px)] w-[min(112vw,900px)]" />
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-navy-deep to-transparent" />
 
       <div className="shell flex min-h-[100svh] flex-col justify-end pb-9 pt-28 lg:pb-12 lg:pt-32">
         <div>
+          <p className="mb-5 flex items-center gap-2.5 lg:mb-6">
+            <span className="status-dot" />
+            <span className="label text-ice/80">Open to new counterparties</span>
+          </p>
           <p className="label mb-6 text-steel lg:mb-7">
             {COMPANY.hq.city}, {COMPANY.hq.country}
           </p>

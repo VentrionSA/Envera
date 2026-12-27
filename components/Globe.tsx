@@ -1,5 +1,6 @@
 // A wireframe globe with an orbit sweep, drawn to the construction of the company mark.
-// Used small in the lock-up and very large and faint behind the hero.
+// Used small in the lock-up and very large behind the hero, where it spins and carries a
+// travelling satellite point on its orbit ring — a small sign of a live, working desk.
 
 type Props = {
   size?: number;
@@ -8,9 +9,15 @@ type Props = {
   strokeWidth?: number;
   orbit?: boolean;
   spin?: boolean;
+  satellite?: boolean;
+  glow?: boolean;
 };
 
 const R = 50;
+const ORBIT_RX = R * 1.32;
+const ORBIT_RY = R * 0.3;
+// A full ellipse traced as two arcs, for the satellite's motion path.
+const ORBIT_PATH = `M ${ORBIT_RX} 0 A ${ORBIT_RX} ${ORBIT_RY} 0 1 1 ${-ORBIT_RX} 0 A ${ORBIT_RX} ${ORBIT_RY} 0 1 1 ${ORBIT_RX} 0`;
 
 function parallels() {
   // Horizontal rings, foreshortened, at even latitude steps.
@@ -31,7 +38,17 @@ function meridians() {
   return out;
 }
 
-export function Globe({ size = 48, className, stroke = "currentColor", strokeWidth = 2.6, orbit = true, spin = false }: Props) {
+export function Globe({
+  size = 48,
+  className,
+  stroke = "currentColor",
+  strokeWidth = 2.6,
+  orbit = true,
+  spin = false,
+  satellite = false,
+  glow = false,
+}: Props) {
+  const gradId = "envera-globe-glow";
   return (
     <svg
       viewBox="-72 -72 144 144"
@@ -45,6 +62,16 @@ export function Globe({ size = 48, className, stroke = "currentColor", strokeWid
       strokeWidth={strokeWidth}
       vectorEffect="non-scaling-stroke"
     >
+      {glow ? (
+        <defs>
+          <radialGradient id={gradId} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor={stroke} stopOpacity="0.5" />
+            <stop offset="100%" stopColor={stroke} stopOpacity="0" />
+          </radialGradient>
+        </defs>
+      ) : null}
+      {glow ? <circle cx="0" cy="0" r={R * 1.6} fill={`url(#${gradId})`} stroke="none" /> : null}
+
       <g className={spin ? "globe-field" : undefined}>
         <circle cx="0" cy="0" r={R} />
         {parallels().map((p, i) => (
@@ -54,9 +81,16 @@ export function Globe({ size = 48, className, stroke = "currentColor", strokeWid
           <ellipse key={`m${i}`} cx="0" cy="0" rx={rx} ry={R} />
         ))}
       </g>
+
       {orbit ? (
         <g transform="rotate(-24)">
-          <ellipse cx="0" cy="0" rx={R * 1.32} ry={R * 0.3} strokeWidth={strokeWidth * 1.25} />
+          <ellipse cx="0" cy="0" rx={ORBIT_RX} ry={ORBIT_RY} strokeWidth={strokeWidth * 1.25} />
+          {satellite ? (
+            <>
+              <circle r={4.2} fill={stroke} stroke="none" className="globe-satellite" style={{ offsetPath: `path("${ORBIT_PATH}")` }} />
+              <circle r={8.5} fill={stroke} fillOpacity={0.3} stroke="none" className="globe-satellite globe-satellite-halo" style={{ offsetPath: `path("${ORBIT_PATH}")` }} />
+            </>
+          ) : null}
         </g>
       ) : null}
     </svg>
