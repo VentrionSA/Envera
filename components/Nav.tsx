@@ -16,7 +16,7 @@ export function Nav() {
 
   return (
     <>
-      <header className="nav-glass fixed inset-x-0 top-0 z-50 rounded-b-[1.75rem]">
+      <header className="nav-glass fixed inset-x-0 top-0 z-50 rounded-[1.75rem]">
         <div className="shell flex h-16 items-center justify-between lg:h-20">
           <a href="#top" aria-label="Envera Holding, back to top">
             <Lockup />
