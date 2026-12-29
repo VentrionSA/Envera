@@ -7,10 +7,11 @@ export function Hero() {
   return (
     <section id="top" className="relative isolate overflow-hidden bg-paper">
       {/* The mark's globe: turning, with a satellite tracking its orbit ring — a live desk, not a drawing. */}
-      {/* Contained (right:0, 78vw) up to lg: landscape phones and tablets cross the sm: breakpoint on
-          width alone and would otherwise pick up the desktop bleed meant for genuinely wide screens,
-          pushing the globe — and the satellite's orbit — outside the frame. Only lg: (1024px+, where a
-          short, wide viewport is reliably a desktop rather than a phone on its side) gets the bleed. */}
+      {/* Below lg: a fixed pixel size, not a vw-based one. vw was computed against the wrong box inside
+          at least one mobile in-app browser (confirmed via a WhatsApp in-app-browser screenshot), which
+          blew the globe's size up far past the screen while still measuring "zero overflow" in every
+          standard-browser test — the bug reproduced only inside that webview. A fixed pixel size can't
+          be miscomputed this way at any width; only lg: (1024px+, genuine desktop) still bleeds with vw. */}
       <div className="pointer-events-none absolute right-0 top-1/2 -z-10 -translate-y-1/2 text-navy/[0.08] lg:right-[-9%]">
         <Globe
           size={880}
@@ -18,7 +19,7 @@ export function Hero() {
           spin
           satellite
           glow
-          className="h-[min(78vw,900px)] w-[min(78vw,900px)] lg:h-[min(112vw,900px)] lg:w-[min(112vw,900px)]"
+          className="h-[260px] w-[260px] lg:h-[min(112vw,900px)] lg:w-[min(112vw,900px)]"
         />
       </div>
 
