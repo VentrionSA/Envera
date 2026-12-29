@@ -222,6 +222,14 @@ export const TRADE_PHOTOS = [
   },
 ];
 
+export const HERO_SLIDES = [
+  { src: "/photos/hero/mine.jpg", w: 1800, h: 1061, alt: "An open-pit mine, haul roads switchbacking down its terraces", position: "center" },
+  { src: "/photos/hero/refinery.jpg", w: 1800, h: 1184, alt: "Refinery piping and distillation columns against a clear sky", position: "center" },
+  { src: "/photos/hero/sulphur.jpg", w: 1600, h: 1069, alt: "Raw sulphur rock, close up", position: "center" },
+  { src: "/photos/hero/port.jpg", w: 1400, h: 1867, alt: "A container terminal lit up at night, cranes loading a ship", position: "center 35%" },
+  { src: "/photos/hero/harvest.jpg", w: 1600, h: 1000, alt: "A combine harvester working a grain field at dusk", position: "center" },
+];
+
 export const NAV = [
   { label: "Portfolio", href: "#portfolio" },
   { label: "Products", href: "#products" },
