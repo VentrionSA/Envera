@@ -57,7 +57,7 @@ From Pexels (free commercial licence, pexels.com/license), by photo ID:
 | sulphur-mine | 6420914 | Maxime Levrel |
 | sulphur-crust | 4581165 | ArtHouse Studio |
 
-The rest were supplied by the owner; their licences are not recorded here.
+The rest were supplied by the owner, who confirmed on 30 December 2026 that they hold licences for them.
 
 `public/og.jpg` is the Open Graph image: a snapshot of the home page at 1200x630,
 with the navigation links hidden. Keep it a small JPEG — WhatsApp skips preview
