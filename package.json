@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "build:map": "node scripts/build-land.mjs"
+    "build:map": "node scripts/build-land.mjs",
+    "build:control-map": "node scripts/build-control-map.mjs"
   },
   "dependencies": {
     "next": "^16.4.6",

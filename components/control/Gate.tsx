@@ -74,8 +74,7 @@ export function Gate({ onUnlock }: { onUnlock: () => void }) {
         <span className="control-corner bottom-0 left-0 border-b-2 border-l-2" />
         <span className="control-corner bottom-0 right-0 border-b-2 border-r-2" />
 
-        <div className="control-mono flex items-center gap-2 text-[0.68rem] tracking-[0.14em] text-[#4ade80]">
-          <span className="relative inline-block h-[7px] w-[7px] rounded-full bg-[#4ade80] control-pulse" />
+        <div className="control-mono flex items-center gap-2 text-[0.68rem] tracking-[0.14em] text-sulphur">
           SECURE NODE · AES-256-GCM
         </div>
 
@@ -98,7 +97,7 @@ export function Gate({ onUnlock }: { onUnlock: () => void }) {
               setValue(e.target.value);
               setDenied(false);
             }}
-            className="control-mono w-full border border-ice/20 bg-black/40 px-4 py-3 text-[0.95rem] tracking-[0.2em] text-ice outline-none transition-colors duration-300 focus:border-[#4ade80]/60"
+            className="control-mono w-full border border-ice/20 bg-black/40 px-4 py-3 text-[0.95rem] tracking-[0.2em] text-ice outline-none transition-colors duration-300 focus:border-sulphur/60"
             placeholder="••••••••••••"
           />
           <span className="control-cursor control-mono pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-ice/30">▍</span>

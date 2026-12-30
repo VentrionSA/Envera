@@ -62,3 +62,12 @@ The rest were supplied by the owner, who confirmed on 30 December 2026 that they
 `public/og.jpg` is the Open Graph image: a snapshot of the home page at 1200x630,
 with the navigation links hidden. Keep it a small JPEG — WhatsApp skips preview
 images that are too heavy. Retake it whenever the hero changes.
+
+## Trade Control (`/control`)
+
+A demonstration of a sanctions desk, reached from the footer. The passcode screen is cosmetic (see `Gate.tsx`): never put real data behind it.
+
+- `lib/control/data.ts`: invented parties, stakes, ships, deals and watchlist. Only the jurisdiction tiers and port positions are real; the tiers are a dated copy.
+- `lib/control/engine.ts`: name matching, the 50% rule, AIS-gap reach, findings and what a release would free. Nothing on screen is a hand-written result.
+- `components/control/state.tsx`: one selection and one set of filters shared by all five views. Decisions, the alert line and trial stakes are kept in the visitor's own browser.
+- `public/control-map.json`: country outlines, rebuilt with `npm run build:control-map`. Crimea is drawn as its own jurisdiction because the embargo treats it as one.
