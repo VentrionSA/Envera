@@ -6,6 +6,23 @@ import { NAV } from "@/lib/content";
 
 export function Nav() {
   const [open, setOpen] = useState(false);
+  const [current, setCurrent] = useState("");
+
+  // Mark the section being read: whichever one crosses a line a third of the way down the screen.
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => {
+        if (e.isIntersecting) setCurrent(`#${e.target.id}`);
+        else setCurrent((c) => (c === `#${e.target.id}` ? "" : c));
+      }),
+      { rootMargin: "-33% 0px -66% 0px" },
+    );
+    NAV.forEach((l) => {
+      const el = document.querySelector(l.href);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -24,7 +41,7 @@ export function Nav() {
 
           <nav className="hidden items-center gap-10 lg:flex" aria-label="Sections">
             {NAV.map((n) => (
-              <a key={n.href} href={n.href} className="label text-ice/70 transition-colors duration-300 hover:text-ice">
+              <a key={n.href} href={n.href} aria-current={current === n.href ? "location" : undefined} className="label border-b border-transparent py-1 text-ice/70 transition-colors duration-300 hover:text-ice aria-[current]:border-sulphur aria-[current]:text-ice">
                 {n.label}
               </a>
             ))}

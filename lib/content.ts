@@ -205,14 +205,6 @@ export const TRADE_PHOTOS = [
     alt: "A container ship berthed beneath green quay cranes",
   },
   {
-    src: "/photos/drums.jpg",
-    w: 1300,
-    h: 866,
-    caption: "Drummed",
-    note: "UN-certified steel drums, labelled and palletised for shipment.",
-    alt: "Blue steel drums labelled flammable liquid, palletised for shipment",
-  },
-  {
     src: "/photos/corridor-map.jpg",
     w: 900,
     h: 1125,
@@ -313,7 +305,7 @@ export const FEATURED_PRODUCTS: FeaturedProduct[] = [
     id: "en590-diesel",
     name: "EN590 Diesel",
     tag: "Automotive gas oil",
-    photo: { src: "/photos/refinery.jpg", w: 1400, h: 934, alt: "An oil refinery and storage terminal at a port" },
+    photo: { src: "/photos/hero/refinery.jpg", w: 1800, h: 1184, alt: "Refinery piping and distillation columns against a clear sky" },
     pills: ["CFPP to spec", "Bulk tanker", "FOB / CIF"],
     summary: "EN590-specification automotive gas oil, lifted at the refinery and delivered by bulk tanker.",
     specs: [
@@ -355,11 +347,11 @@ export const INDUSTRIES = [
   },
   {
     name: "Energy & downstream distribution",
-    photo: { src: "/photos/refinery.jpg", w: 1400, h: 934, alt: "An oil refinery's storage tanks at a port terminal" },
+    photo: { src: "/photos/refinery-night.jpg", w: 1500, h: 1000, alt: "A refinery lit at night" },
   },
   {
     name: "International trading houses",
-    photo: { src: "/photos/baku.jpg", w: 1400, h: 788, alt: "The waterfront skyline of Baku, Azerbaijan" },
+    photo: { src: "/photos/hero/port-night.jpg", w: 2200, h: 1469, alt: "A container terminal at night, a ship berthed under lit cranes" },
   },
   {
     name: "Ports, terminals & maritime logistics",

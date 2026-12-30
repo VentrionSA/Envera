@@ -1,8 +1,30 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 export function Modal({ onClose, children }: { onClose: () => void; children: React.ReactNode }) {
+  const panel = useRef<HTMLDivElement>(null);
+
+  // Focus moves into the dialog, stays there while it is open, and goes back where it came from.
+  useEffect(() => {
+    const from = document.activeElement as HTMLElement | null;
+    panel.current?.focus();
+    const trap = (e: KeyboardEvent) => {
+      if (e.key !== "Tab" || !panel.current) return;
+      const items = panel.current.querySelectorAll<HTMLElement>("a[href], button");
+      const first = items[0];
+      const last = items[items.length - 1];
+      const at = document.activeElement;
+      if (e.shiftKey && (at === first || at === panel.current)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && at === last) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", trap);
+    return () => {
+      document.removeEventListener("keydown", trap);
+      from?.focus({ preventScroll: true });
+    };
+  }, []);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -23,7 +45,7 @@ export function Modal({ onClose, children }: { onClose: () => void; children: Re
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal-panel" role="dialog" aria-modal="true">
+      <div className="modal-panel" role="dialog" aria-modal="true" aria-label="Product specification" tabIndex={-1} ref={panel}>
         {children}
         <button
           type="button"

@@ -51,6 +51,14 @@ body {
 
 ::selection { background: var(--color-navy); color: var(--color-ice); }
 
+/* No single word left stranded on a line of its own. */
+h1, h2, h3 { text-wrap: balance; }
+p, figcaption { text-wrap: pretty; }
+
+/* One quiet ring for keyboard users, in the accent that reads on each ground. */
+:focus-visible { outline: 2px solid var(--color-sulphur); outline-offset: 3px; }
+.bg-paper :focus-visible { outline-color: var(--color-navy); }
+
 /* ---- Shell -------------------------------------------------------------- */
 
 .shell {

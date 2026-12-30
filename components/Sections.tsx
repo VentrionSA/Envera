@@ -23,6 +23,7 @@ function Photo({
   alt,
   caption,
   note,
+  className = "",
 }: {
   src: string;
   w: number;
@@ -30,12 +31,12 @@ function Photo({
   alt: string;
   caption?: string;
   note?: string;
-  tone?: "light" | "dark";
+  className?: string;
 }) {
   // The label is burned onto the photograph itself, not appended below it: there is no
   // scroll position, cache state or screen size at which the image can be seen without it.
   return (
-    <figure className="photo-caption relative isolate overflow-hidden">
+    <figure className={`${caption ? "photo-caption " : ""}relative isolate overflow-hidden ${className}`}>
       <Image src={src} alt={alt} width={w} height={h} className="h-full w-full object-cover" sizes="(min-width: 1024px) 33vw, 100vw" />
       {caption ? (
         <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-5 pb-5 pt-14">
@@ -98,15 +99,15 @@ export function Portfolio() {
             return (
               <Reveal as="li" key={p.no} delay={i * 50} className="prow row-rule">
                 <div
-                  className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-5 gap-y-2.5 border-l-2 py-6 pl-4 -ml-4 lg:grid-cols-[3.5rem_minmax(0,15rem)_minmax(0,1fr)_minmax(0,15rem)] lg:gap-x-10 lg:py-7"
+                  className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-5 gap-y-2.5 border-l-2 py-6 pl-4 -ml-4 lg:grid-cols-[3.5rem_minmax(0,15rem)_minmax(0,1fr)_minmax(0,21rem)] lg:gap-x-10 lg:py-7"
                   style={{ borderColor: isSulphur ? "var(--color-sulphur)" : "transparent" }}
                 >
-                  <span className={`label ${isSulphur ? "text-[#b9a53a]" : "text-ash/70"}`}>{p.no}</span>
+                  <span className={`label ${isSulphur ? "text-[#7d6c0e]" : "text-ash"}`}>{p.no}</span>
                   <h3 className="text-[clamp(1.12rem,1.6vw,1.5rem)] font-normal tracking-[-0.02em] text-navy">{p.name}</h3>
                   <p className="col-start-2 max-w-[48ch] text-[0.95rem] leading-[1.6] text-ash lg:col-start-3 lg:text-[1rem]">
                     {p.line}
                   </p>
-                  <p className="label col-start-2 text-ash/60 lg:col-start-4 lg:text-right">{p.detail.join(" · ")}</p>
+                  <p className="label col-start-2 text-ash lg:col-start-4 lg:text-right">{p.detail.join(" · ")}</p>
                 </div>
               </Reveal>
             );
@@ -149,9 +150,9 @@ export function Trade() {
           ))}
         </Reveal>
 
-        <Reveal className="mt-10 grid gap-5 sm:grid-cols-3 lg:mt-16">
+        <Reveal className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
           {TRADE_PHOTOS.map((ph) => (
-            <Photo key={ph.src} {...ph} tone="dark" />
+            <Photo key={ph.src} {...ph} className="aspect-[4/5]" />
           ))}
         </Reveal>
       </div>
@@ -175,7 +176,7 @@ export function Standpoints() {
         <div className="mt-14 grid gap-x-16 gap-y-10 lg:grid-cols-2 lg:gap-y-14">
           {STANDPOINTS.map((s, i) => (
             <Reveal key={s.no} delay={i * 60} className="row-rule pt-7">
-              <p className="label text-ash/70">{s.no}</p>
+              <p className="label text-ash">{s.no}</p>
               <h3 className="mt-4 max-w-[24ch] text-[clamp(1.1rem,1.5vw,1.38rem)] font-normal leading-[1.22] tracking-[-0.02em] text-navy">
                 {s.title}
               </h3>
@@ -207,15 +208,15 @@ export function Group() {
           </div>
         </Reveal>
 
-        <div className="mt-10 grid lg:mt-14 lg:grid-cols-2">
+        <div className="mt-10 grid lg:mt-14 lg:grid-cols-2 lg:gap-x-[4.5rem]">
           {GROUP.members.map((m, i) => (
-            <Reveal key={m.name} delay={i * 70} className="row-rule flex flex-col py-8 lg:px-9 lg:first:pl-0">
-              <Photo src={m.photo.src} w={m.photo.w} h={m.photo.h} alt={m.photo.alt} />
-              <p className="label mt-6 text-ash/70">{m.role}</p>
+            <Reveal key={m.name} delay={i * 70} className="row-rule flex flex-col py-8">
+              <Photo src={m.photo.src} w={m.photo.w} h={m.photo.h} alt={m.photo.alt} className="aspect-[16/10]" />
+              <p className="label mt-6 text-ash">{m.role}</p>
               <h3 className="mt-5 text-[clamp(1.2rem,1.75vw,1.6rem)] font-normal leading-[1.18] tracking-[-0.025em] text-navy">
                 {m.name}
               </h3>
-              <p className="label mt-3 text-ash/70">{m.place}</p>
+              <p className="label mt-3 text-ash">{m.place}</p>
               <p className="mt-5 max-w-[46ch] grow text-[0.98rem] leading-[1.7] text-ash">{m.blurb}</p>
               {m.href ? (
                 <a
@@ -309,7 +310,7 @@ export function Industries() {
         <Reveal className="row-rule grid gap-8 pt-8 lg:grid-cols-[minmax(0,12rem)_minmax(0,1fr)] lg:gap-14">
           <Label>Industries &amp; markets</Label>
           <h2 className="max-w-[26ch] text-[clamp(1.7rem,3.1vw,2.8rem)] font-light leading-[1.06] tracking-[-0.03em] text-navy">
-            Built around trade-intensive supply chains.
+            Built around <span className="whitespace-nowrap">trade-intensive</span> supply chains.
           </h2>
         </Reveal>
 
@@ -327,7 +328,7 @@ export function Industries() {
                 />
               </div>
               <div className="flex grow flex-col p-6">
-                <p className="label text-ash/50">0{i + 1}</p>
+                <p className="label text-ash">0{i + 1}</p>
                 <p className="mt-3 max-w-[24ch] text-[1.05rem] leading-[1.35] tracking-[-0.01em] text-navy">{ind.name}</p>
               </div>
             </Reveal>
@@ -352,7 +353,7 @@ export function Workflow() {
         </Reveal>
 
         <Reveal className="mt-10 lg:mt-14">
-          <ol className="flex flex-col sm:grid sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4 lg:gap-x-6">
+          <ol className="flex flex-col sm:grid sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-10">
             {WORKFLOW.map((w, i) => (
               <li key={w.no} className="row-rule flex items-center gap-4 py-5 lg:flex-col lg:items-start lg:gap-0 lg:py-0 lg:pt-6">
                 <span className="pill pill-light shrink-0 lg:mb-3">{w.no}</span>

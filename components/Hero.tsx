@@ -8,12 +8,12 @@ export function Hero() {
     <section id="top" className="relative isolate overflow-hidden bg-navy">
       <HeroSlider />
 
-      <div className="shell relative flex min-h-[100svh] flex-col justify-end pb-9 pt-28 lg:pb-12 lg:pt-32">
+      <div className="shell relative flex min-h-[100svh] flex-col justify-end pb-14 pt-28 lg:pb-16 lg:pt-32">
         <div>
           <p className="label mb-6 text-ice/70 lg:mb-7">
             {COMPANY.hq.city}, {COMPANY.hq.country}
           </p>
-          <h1 className="max-w-[11ch] text-[clamp(2.25rem,5.1vw,4.3rem)] font-light leading-[1.0] tracking-[-0.035em] text-ice sm:max-w-[14ch] lg:max-w-[15ch]">
+          <h1 className="max-w-[14ch] text-[clamp(2.25rem,5.1vw,4.3rem)] font-light leading-[1.0] tracking-[-0.035em] text-ice sm:max-w-[19ch]">
             Refined fuels, oils, gas, sulphur and urea.
           </h1>
         </div>

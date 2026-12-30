@@ -32,10 +32,10 @@ export function Footer() {
         </div>
 
         <div className="row-rule-dark mt-10 flex flex-wrap items-center justify-between gap-3 pt-6">
-          <p className="label text-ice/35">
+          <p className="label text-ice/50">
             © {new Date().getFullYear()} {COMPANY.name}. All rights reserved.
           </p>
-          <a href="/control" className="label text-ice/25 transition-colors duration-300 hover:text-ice/55">
+          <a href="/control" className="label text-ice/45 transition-colors duration-300 hover:text-ice/55">
             Trade Control ↗
           </a>
         </div>
