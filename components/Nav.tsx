@@ -25,6 +25,13 @@ export function Nav() {
   }, []);
 
   useEffect(() => {
+    if (!open) return;
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", esc);
+    return () => document.removeEventListener("keydown", esc);
+  }, [open]);
+
+  useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
@@ -71,6 +78,7 @@ export function Nav() {
       </header>
 
       <div
+        inert={!open}
         className={`fixed inset-0 z-40 bg-navy transition-opacity duration-500 lg:hidden ${
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         }`}

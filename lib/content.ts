@@ -16,10 +16,9 @@ export const COMPANY: {
   hq: { city: "Baku", country: "Azerbaijan" },
   instagram: "https://www.instagram.com/envera.global/",
   instagramHandle: "@envera.global",
-  // Blank entries are not rendered. The telephone is a placeholder until the real
-  // line is given: while it carries asterisks it is shown as plain text, not a dial link.
+  // Blank entries are not rendered. The telephone stays blank until the real line is given (hidden at the owner's request).
   email: "info@enveraholding.com",
-  phone: "+973 **** ****",
+  phone: "",
 };
 
 export type GroupMember = {
@@ -395,3 +394,8 @@ export const WHAT_WE_DO = [
     body: "Organize the document workflow from RFQ, LOI and ICPO through the commercial offer and contract, and coordinate shipment-document requirements.",
   },
 ];
+
+export function enquiry(subject: string) {
+  const body = "Product:\nQuantity:\nDestination:\n";
+  return `mailto:${COMPANY.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}

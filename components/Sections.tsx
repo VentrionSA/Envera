@@ -14,6 +14,7 @@ import {
   TRADE_PHOTOS,
   WHAT_WE_DO,
   WORKFLOW,
+  enquiry,
 } from "@/lib/content";
 
 function Photo({
@@ -243,7 +244,7 @@ export function Contact() {
     { k: "Head office", v: `${COMPANY.hq.city}, ${COMPANY.hq.country}` },
     { k: "Group", v: GROUP.parent.location },
   ];
-  if (COMPANY.email) lines.push({ k: "Trade desk", v: COMPANY.email, href: `mailto:${COMPANY.email}` });
+  if (COMPANY.email) lines.push({ k: "Trade desk", v: COMPANY.email, href: enquiry("Trade inquiry") });
   if (COMPANY.phone) {
     const dialable = !COMPANY.phone.includes("*");
     lines.push({
@@ -274,7 +275,7 @@ export function Contact() {
         </Reveal>
 
         <Reveal>
-          <dl className="mt-12 grid gap-x-8 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 xl:grid-cols-5">
+          <dl className="mt-12 grid gap-x-8 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
             {lines.map((l) => (
               <div key={l.k} className="row-rule-dark py-7">
                 <dt className="label text-steel">{l.k}</dt>

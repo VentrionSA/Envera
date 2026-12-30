@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Modal } from "./Modal";
-import { FEATURED_PRODUCTS, PAYMENT_TERMS, type FeaturedProduct } from "@/lib/content";
+import { enquiry, FEATURED_PRODUCTS, PAYMENT_TERMS, type FeaturedProduct } from "@/lib/content";
 import { Reveal } from "./Reveal";
 
 function ProductCard({ p, onOpen }: { p: FeaturedProduct; onOpen: () => void }) {
@@ -26,6 +26,7 @@ function ProductCard({ p, onOpen }: { p: FeaturedProduct; onOpen: () => void }) 
         <button
           type="button"
           onClick={onOpen}
+          aria-label={`View details: ${p.name}`}
           className="label mt-6 inline-flex w-fit items-center gap-2 border-b border-sulphur pb-1 text-sulphur transition-opacity duration-300 hover:opacity-70"
         >
           View details
@@ -73,8 +74,7 @@ function ProductModal({ p, onClose }: { p: FeaturedProduct; onClose: () => void 
         </div>
 
         <a
-          href="#contact"
-          onClick={onClose}
+          href={enquiry(`Quote request: ${p.name}`)}
           className="btn-sulphur mt-8 inline-flex items-center gap-3 px-6 py-3.5 text-[0.78rem] font-medium tracking-[0.1em] text-navy uppercase transition-colors duration-300"
         >
           Request a quote
