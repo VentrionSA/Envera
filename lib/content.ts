@@ -158,7 +158,7 @@ export const ABOUT_PHOTOS = [
     w: 1400,
     h: 934,
     caption: "Refinery storage",
-    note: "Storage tanks at one of the Central Asian refinery terminals Envera buys from.",
+    note: "Storage tanks and tanker berths at a refinery port.",
     alt: "An oil refinery's storage tanks at a port terminal",
   },
   {
@@ -166,43 +166,43 @@ export const ABOUT_PHOTOS = [
     w: 1400,
     h: 788,
     caption: "Baku",
-    note: "Envera's head office, on Baku's waterfront.",
+    note: "The waterfront of Baku, where Envera is headquartered.",
     alt: "The waterfront skyline of Baku, Azerbaijan",
   },
   {
-    src: "/photos/granular-hall.jpg",
-    w: 1300,
-    h: 975,
-    caption: "Bulk storage",
-    note: "Granular product held under cover ahead of loading.",
-    alt: "A granular bulk product stored inside a warehouse hall",
+    src: "/photos/fertiliser-granules.jpg",
+    w: 1500,
+    h: 1000,
+    caption: "Granular fertiliser",
+    note: "A handful of blended fertiliser granules.",
+    alt: "Two cupped hands holding brown and white fertiliser granules",
   },
 ];
 
 export const TRADE_PHOTOS = [
   {
-    src: "/photos/sulphur.jpg",
-    w: 1100,
-    h: 829,
+    src: "/photos/sulphur-crust.jpg",
+    w: 1200,
+    h: 900,
     caption: "Sulphur",
-    note: "Granular sulphur at a bulk export terminal.",
-    alt: "Piles of granular sulphur at a bulk terminal",
+    note: "Native sulphur at a volcanic vent.",
+    alt: "Yellow sulphur crust on steaming volcanic ground",
   },
   {
-    src: "/photos/urea-bags.jpg",
-    w: 1100,
-    h: 600,
-    caption: "Bagged urea",
-    note: "Urea fertiliser bagged and palletised for onward shipment.",
-    alt: "Stacked bags of urea fertiliser in a warehouse",
+    src: "/photos/sack-loading.jpg",
+    w: 1400,
+    h: 1050,
+    caption: "Bagged cargo",
+    note: "Sacks slung by crane at the dockside.",
+    alt: "Two dockworkers steadying a sling of white sacks beneath a crane hook",
   },
   {
-    src: "/photos/terminal.jpg",
-    w: 1100,
-    h: 614,
+    src: "/photos/quay-cranes.jpg",
+    w: 1500,
+    h: 1003,
     caption: "Container terminal",
-    note: "Gantry cranes loading containers for the next leg of the route.",
-    alt: "Gantry cranes at a container terminal",
+    note: "A container ship alongside, under the quay cranes.",
+    alt: "A container ship berthed beneath green quay cranes",
   },
   {
     src: "/photos/drums.jpg",
@@ -226,7 +226,7 @@ export const HERO_SLIDES = [
   { src: "/photos/hero/mine.jpg", w: 1800, h: 1061, alt: "An open-pit mine, haul roads switchbacking down its terraces", position: "center" },
   { src: "/photos/hero/refinery.jpg", w: 1800, h: 1184, alt: "Refinery piping and distillation columns against a clear sky", position: "center" },
   { src: "/photos/hero/sulphur.jpg", w: 1600, h: 1069, alt: "Raw sulphur rock, close up", position: "center" },
-  { src: "/photos/hero/port.jpg", w: 1400, h: 1867, alt: "A container terminal lit up at night, cranes loading a ship", position: "center 35%" },
+  { src: "/photos/hero/port-night.jpg", w: 2200, h: 1469, alt: "A container terminal at night, a ship berthed under lit cranes", position: "70% center" },
   { src: "/photos/hero/harvest.jpg", w: 1600, h: 1000, alt: "A combine harvester working a grain field at dusk", position: "center" },
 ];
 
@@ -259,7 +259,7 @@ export const FEATURED_PRODUCTS: FeaturedProduct[] = [
     id: "bitumen-6070",
     name: "Bitumen 60/70",
     tag: "Road construction grade",
-    photo: { src: "/photos/tank-farm-dusk.jpg", w: 1600, h: 1200, alt: "Bitumen storage tanks and drums at a terminal at dusk" },
+    photo: { src: "/photos/bitumen-spreader.jpg", w: 1500, h: 1125, alt: "A chip spreader working over freshly sprayed bitumen at dusk" },
     pills: ["Pen 60/70", "Drums · Bulk", "FOB / CFR"],
     summary: "Penetration-grade paving bitumen, drummed or in bulk, for road and infrastructure work.",
     specs: [
@@ -277,7 +277,7 @@ export const FEATURED_PRODUCTS: FeaturedProduct[] = [
     id: "urea-n46",
     name: "Urea N46",
     tag: "Prilled & granular fertiliser",
-    photo: { src: "/photos/granular-hall.jpg", w: 1300, h: 975, alt: "A pile of granular urea fertiliser inside a storage hall" },
+    photo: { src: "/photos/woven-sacks.jpg", w: 1500, h: 845, alt: "Stacked woven sacks, tied at the neck" },
     pills: ["N 46% min", "Prilled · Granular", "Bulk · Bags · Containers"],
     summary: "Agricultural-grade urea at 46% nitrogen, prilled or granular, bulk or bagged.",
     specs: [
@@ -295,7 +295,7 @@ export const FEATURED_PRODUCTS: FeaturedProduct[] = [
     id: "granular-sulphur",
     name: "Granular Sulphur",
     tag: "Formed sulphur, bulk or bagged",
-    photo: { src: "/photos/sulphur-dusk.jpg", w: 1400, h: 1050, alt: "Piles of granular sulphur at a bulk export terminal" },
+    photo: { src: "/photos/sulphur-mine.jpg", w: 1400, h: 1050, alt: "A working sulphur mine in a volcanic crater" },
     pills: ["Purity 99.5%+", "Granular · Lump", "Bulk vessel"],
     summary: "Formed granular sulphur recovered from refinery desulphurisation, for fertiliser and chemical feedstock.",
     specs: [
@@ -343,11 +343,11 @@ export const PAYMENT_TERMS: Record<string, string> = {
 export const INDUSTRIES = [
   {
     name: "Fertilizer & agricultural inputs",
-    photo: { src: "/photos/urea-bags.jpg", w: 1100, h: 600, alt: "Stacked bags of urea fertiliser in a warehouse" },
+    photo: { src: "/photos/field-spreader.jpg", w: 1500, h: 1001, alt: "A tractor towing a spreader through a green cereal crop" },
   },
   {
     name: "Road construction & infrastructure",
-    photo: { src: "/photos/tank-farm-dusk.jpg", w: 1600, h: 1200, alt: "Bitumen storage tanks at a terminal at dusk" },
+    photo: { src: "/photos/road-paving.jpg", w: 1500, h: 844, alt: "A road crew laying asphalt with a paver" },
   },
   {
     name: "Industrial manufacturing",
@@ -363,7 +363,7 @@ export const INDUSTRIES = [
   },
   {
     name: "Ports, terminals & maritime logistics",
-    photo: { src: "/photos/terminal.jpg", w: 1100, h: 614, alt: "Gantry cranes at a container terminal" },
+    photo: { src: "/photos/port-dawn.jpg", w: 1600, h: 900, alt: "Container ships and tugs at a terminal in low sun" },
   },
 ];
 

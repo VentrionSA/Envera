@@ -36,9 +36,28 @@ it with the real number and it becomes a `tel:` link on its own.
 
 ## Images
 
-The site carries no photography. Photos sourced from Envera's own Instagram were
-tried and removed at the owner's request; nothing from there belongs on the page.
-A future photo band should use photography the company supplies directly.
+Real photographs only: no AI-generated or rendered pictures. Captions say what a
+photo shows and never present a stock photo as Envera's own site, cargo or supplier.
+Nothing from Envera's Instagram belongs on the page (the owner's request).
+
+From Pexels (free commercial licence, pexels.com/license), by photo ID:
+
+| File | Pexels ID | Photographer |
+| --- | --- | --- |
+| bitumen-spreader | 33189476 | Tom Shamberger |
+| road-paving | 5924641 | Tom Shamberger |
+| refinery-night | 10396413 | Tom Fisk |
+| port-dawn | 3848789 | Tom Fisk |
+| quay-cranes | 3856440 | Tom Fisk |
+| hero/port-night | 3075996 | Tom Fisk |
+| woven-sacks | 9348645 | Konstantin Mishchenko |
+| sack-loading | 40447526 | Abdul Hady |
+| fertiliser-granules | 31673795 | Kashif Shah |
+| field-spreader | 14242188 | Matt Jerome Connor |
+| sulphur-mine | 6420914 | Maxime Levrel |
+| sulphur-crust | 4581165 | ArtHouse Studio |
+
+The rest were supplied by the owner; their licences are not recorded here.
 
 `public/og.jpg` is the Open Graph image: a snapshot of the home page at 1200x630,
 with the navigation links hidden. Keep it a small JPEG — WhatsApp skips preview

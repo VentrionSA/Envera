@@ -6,16 +6,18 @@ import {
   DATA_SOURCES,
   ENTITY_INGEST,
   ESCALATION_STEPS,
+  GEO_AS_OF,
   GEO_TIERS,
   FUZZY_PRESETS,
   type ScreeningStatus,
 } from "@/lib/control-data";
 
-function statusColor(status: ScreeningStatus | "Cleared" | "Under review" | "Locked" | "Active" | "Gap detected" | "Clear" | "Flagged") {
+function statusColor(status: ScreeningStatus | "Cleared" | "Under review" | "Locked" | "Active" | "Connected" | "Gap detected" | "Clear" | "Flagged") {
   switch (status) {
     case "Cleared":
     case "Clear":
     case "Active":
+    case "Connected":
       return "#4ade80";
     case "Under Review":
     case "Under review":
@@ -103,8 +105,8 @@ export function Dashboard({ onLock }: { onLock: () => void }) {
 
         <p className="mt-5 max-w-[70ch] text-[0.95rem] leading-[1.65] text-ice/60">
           Automated sanctions screening for the {book.tradeLabel.toLowerCase()}, shown here against placeholder
-          counterparties, vessels and deals. Every figure on this page is illustrative — nothing is drawn from a
-          live ERP, logistics system or screening provider.
+          counterparties, vessels and deals. Only the jurisdiction lists are real; every other figure is illustrative, and
+          nothing is drawn from a live ERP, logistics system or screening provider.
         </p>
 
         {/* Step 1 — data sources */}
@@ -260,16 +262,40 @@ export function Dashboard({ onLock }: { onLock: () => void }) {
               <p className="label text-ice/40">{t.tier}</p>
               <p className="mt-2 text-[0.95rem] text-ice">{t.label}</p>
               <p className="mt-2 text-[0.82rem] text-ice/50">{t.action}</p>
-              <p className="control-mono mt-3 text-[0.65rem] text-ice/25">{t.placeholder.toUpperCase()}</p>
+              {t.groups.map((g) => (
+                <div key={g.label} className="mt-5">
+                  <p className="control-mono text-[0.68rem] text-ice/55">
+                    {g.label} · {g.names.length}
+                  </p>
+                  <ul className="mt-2 flex flex-wrap gap-1.5">
+                    {g.names.map((n) => (
+                      <li key={n} className="border border-ice/15 px-2 py-1 text-[0.76rem] text-ice/75">
+                        {n}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+              <p className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-[0.76rem]">
+                {t.sources.map((src) => (
+                  <a key={src.label} href={src.href} target="_blank" rel="noreferrer noopener" className="text-[#e9d45e]/80 underline underline-offset-4 hover:text-[#e9d45e]">
+                    {src.label} ↗
+                  </a>
+                ))}
+              </p>
             </div>
           ))}
         </div>
+        <p className="mt-3 mb-8 max-w-[90ch] text-[0.78rem] leading-[1.6] text-ice/50">
+          Jurisdictions as of {GEO_AS_OF}: a dated snapshot, not a live feed. Where a jurisdiction appears in more than
+          one tier, the strictest applies. Confirm against the linked official source before relying on it.
+        </p>
 
         {/* Corporate veil / UBO */}
         <SectionHeading
           no=""
           title="Seeing through corporate veils"
-          body='Shell companies and layered ownership can hide who actually benefits from a trade. The "50% Rule" treats an entity as sanctioned if a sanctioned person owns 50% or more of it, directly or indirectly — so ownership has to be traced, not just the counterparty\u2019s own name checked.'
+          body='Shell companies and layered ownership can hide who actually benefits from a trade. The "50% Rule" treats an entity as sanctioned if a sanctioned person owns 50% or more of it, directly or indirectly — so ownership has to be traced, not just the counterparty’s own name checked.'
         />
         <div className="mt-5 border border-ice/10 bg-navy-deep/60 p-6">
           <p className="text-[0.95rem] text-ice">Beneficial-ownership investigation</p>

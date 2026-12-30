@@ -1,4 +1,4 @@
-// Trade Control — placeholder data only. Every name, timestamp, vessel and figure on this
+// Trade Control — placeholder data, except GEO_TIERS, which names real jurisdictions. Every other name, timestamp, vessel and figure on this
 // page is invented for demonstration: none of it describes a real counterparty, vessel,
 // trade or compliance finding. This file exists so the screening-desk mock-up has
 // something to render; it is not fed by any real ERP, logistics or screening system.
@@ -130,10 +130,64 @@ export const ESCALATION_STEPS = [
   { no: "04", title: "Audit trail generated", body: "Every flag, review and decision is logged — why it matched, who reviewed it, and what was decided." },
 ];
 
-export const GEO_TIERS = [
-  { tier: "Tier 1", label: "Comprehensively sanctioned jurisdictions", action: "Transactions blocked pending legal review", placeholder: "Placeholder jurisdiction list" },
-  { tier: "Tier 2", label: "Sectoral / list-based sanctions exposure", action: "Enhanced due diligence required before clearance", placeholder: "Placeholder jurisdiction list" },
-  { tier: "Tier 3", label: "FATF grey-list / elevated political-risk jurisdictions", action: "Standard due diligence plus periodic re-screening", placeholder: "Placeholder jurisdiction list" },
+// A dated snapshot, not a live feed. OFAC and EU entries were read from the official sources; the FATF
+// names come from two agreeing secondary reconstructions, because fatf-gafi.org blocks automated reading.
+export const GEO_AS_OF = "30 December 2026";
+
+export type GeoTier = {
+  tier: string;
+  label: string;
+  action: string;
+  groups: { label: string; names: string[] }[];
+  sources: { label: string; href: string }[];
+};
+
+export const GEO_TIERS: GeoTier[] = [
+  {
+    tier: "Tier 1",
+    label: "Comprehensively sanctioned jurisdictions",
+    action: "Transactions blocked pending legal review",
+    groups: [
+      { label: "US embargoes", names: ["Cuba", "Iran", "North Korea"] },
+      { label: "Occupied regions of Ukraine", names: ["Crimea", "Donetsk", "Luhansk"] },
+    ],
+    sources: [
+      { label: "OFAC programmes", href: "https://ofac.treasury.gov/sanctions-programs-and-country-information" },
+      { label: "OFAC Ukraine-/Russia-related", href: "https://ofac.treasury.gov/sanctions-programs-and-country-information/ukraine-russia-related-sanctions" },
+    ],
+  },
+  {
+    tier: "Tier 2",
+    label: "Sectoral / list-based sanctions exposure",
+    action: "Enhanced due diligence required before clearance",
+    groups: [
+      {
+        label: "US and EU programmes",
+        names: ["Afghanistan", "Belarus", "Bosnia and Herzegovina", "Central African Republic", "China", "DR Congo", "Iraq", "Lebanon", "Libya", "Mali", "Myanmar", "Nicaragua", "Russia", "Somalia", "South Sudan", "Sudan", "Syria", "Venezuela", "Yemen"],
+      },
+      {
+        label: "EU regimes only",
+        names: ["Burundi", "Guatemala", "Guinea", "Guinea-Bissau", "Haiti", "Moldova", "Niger", "Tunisia", "Türkiye", "Zimbabwe"],
+      },
+    ],
+    sources: [
+      { label: "OFAC programmes", href: "https://ofac.treasury.gov/sanctions-programs-and-country-information" },
+      { label: "EU Sanctions Map", href: "https://www.sanctionsmap.eu/" },
+    ],
+  },
+  {
+    tier: "Tier 3",
+    label: "FATF-listed jurisdictions",
+    action: "Standard due diligence plus periodic re-screening",
+    groups: [
+      { label: "Call for action", names: ["Iran", "Myanmar", "North Korea"] },
+      {
+        label: "Increased monitoring",
+        names: ["Angola", "Bolivia", "Bosnia and Herzegovina", "British Virgin Islands", "Cameroon", "Haiti", "Iraq", "Kenya", "Kuwait", "Laos", "Lebanon", "Nepal", "Papua New Guinea", "South Sudan", "Syria", "Venezuela", "Vietnam", "Yemen"],
+      },
+    ],
+    sources: [{ label: "FATF black and grey lists", href: "https://www.fatf-gafi.org/en/countries/black-and-grey-lists.html" }],
+  },
 ];
 
 export const FUZZY_PRESETS = [

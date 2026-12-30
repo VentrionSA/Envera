@@ -373,11 +373,11 @@ export function WhatWeDo() {
     <section id="what-we-do" className="grain relative isolate overflow-hidden bg-navy-deep py-20 lg:py-28">
       <div className="pointer-events-none absolute inset-0 -z-10">
         <Image
-          src="/photos/tank-farm-dusk.jpg"
+          src="/photos/refinery-night.jpg"
           alt=""
           fill
           sizes="100vw"
-          className="object-cover opacity-[0.16]"
+          className="object-cover opacity-[0.3]"
         />
         <div className="absolute inset-0 bg-navy-deep/60" />
       </div>
